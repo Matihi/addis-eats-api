@@ -9,3 +9,10 @@ export interface User {
   refreshHash: string | null;
   restaurantId?: number;
 }
+
+export interface UsersRepository {
+  findByEmail(email: string): Promise<User | undefined>;
+  findById(userId: number): Promise<User | undefined>;
+  save(UserData: Omit<User, 'userId'>): Promise<User>;
+  setRefreshHash(userId: number, hash: string | null): Promise<void>;
+}
