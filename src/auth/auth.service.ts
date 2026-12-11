@@ -95,4 +95,35 @@ export class AuthService {
 
     return { accessToken, refreshToken };
   }
+
+  async refresh(
+    presentedToken: string,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    try {
+      const payload = await this.jwt.verifyAsync<{ sub: number }>(
+        presentedToken,
+        {
+          secret: this.config.getOrThrow<string>('JWT_REFRESH_SECRET'),
+          issuer: 'addis-eats',
+          algorithms: ['HS256'],
+        },
+      );
+
+      const user = await this.users.findById(payload.sub);
+
+      if (!user || !user.refreshHash) {
+        throw new UnauthorizedException('Invalid refresh token');
+      }
+
+      const matches = await bcrypt.compare(presentedToken, user.refreshHash);
+
+      if (!matches) {
+        throw new UnauthorizedException('Invalid refresh token');
+      }
+
+      return this.issueTokens(user);
+    } catch (error) {
+      throw new UnauthorizedException('Invalid refresh token');
+    }
+  }
 }
