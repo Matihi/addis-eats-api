@@ -38,7 +38,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       return {
         status: e.getStatus(),
         message:
-          typeof body === 'object' && 'message' in body
+          typeof body === 'object' && body !== null && 'message' in body
             ? (body as { message: unknown }).message
             : e.message,
       };
