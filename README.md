@@ -22,6 +22,7 @@ Base URL: http://localhost:3000/api/v1
 
 - POST /auth/register
 - POST /auth/login
+- GET /auth/me
 
 ## Security
 
@@ -32,3 +33,7 @@ Base URL: http://localhost:3000/api/v1
 - POST /auth/login\
   Threat: invalid json format\
   Stopped by: using a dto for validation
+
+- GET /auth/me\
+  Threat: unprotected route\
+  Stopped by: jwt authentication guard
