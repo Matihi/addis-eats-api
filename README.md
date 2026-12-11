@@ -8,6 +8,14 @@
 
 - The application uses in-memory storage for managing application data. API endpoints are tested using Postman
 
+## Environment variables
+
+Create a `.env` file inside `addis-eats-api`, copy the keys found in `.env.example` to it and fill in your values.
+
+## How to install and run
+
+Clone the repository to your machine, open a terminal on `addis-eats-api` and run `npm install` to install dependencies. Then run `npm run start` or `npm run start:dev` to start the server.
+
 ## Endpoints
 
 Base URL: http://localhost:3000/api/v1
