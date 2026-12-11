@@ -43,3 +43,7 @@ Base URL: http://localhost:3000/api/v1
 - POST /auth/refresh\
   Threat: invalid json shape and invalid refresh token\
   Stopped by: using dto and verifying the token
+
+- POST /auth/logout\
+  Threat: unauthenticated user accessing endpoint
+  Stopped by: authentication guard
