@@ -23,6 +23,8 @@ Base URL: http://localhost:3000/api/v1
 - POST /auth/register
 - POST /auth/login
 - GET /auth/me
+- POST /auth/refresh
+- POST /auth/logout
 
 ## Security
 
@@ -37,3 +39,7 @@ Base URL: http://localhost:3000/api/v1
 - GET /auth/me\
   Threat: unprotected route\
   Stopped by: jwt authentication guard
+
+- POST /auth/refresh\
+  Threat: invalid json shape and invalid refresh token\
+  Stopped by: using dto and verifying the token
