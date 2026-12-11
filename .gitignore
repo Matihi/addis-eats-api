@@ -45,6 +45,9 @@ lerna-debug.log*
 .env.production.local
 .env.local
 
+# dotenv example file
+!.env.example
+
 # temp directory
 .temp
 .tmp
