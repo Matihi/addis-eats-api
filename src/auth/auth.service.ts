@@ -126,4 +126,9 @@ export class AuthService {
       throw new UnauthorizedException('Invalid refresh token');
     }
   }
+
+  async logout(userId: number): Promise<{ message: string }> {
+    await this.users.setRefreshHash(userId, null);
+    return { message: 'Logged out' };
+  }
 }
