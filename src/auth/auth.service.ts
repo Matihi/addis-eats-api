@@ -1,12 +1,25 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UsersService } from '../users/users.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import * as bcrypt from 'bcrypt';
 import { Role } from '../common/types/roles.types.js';
+import { LoginDto } from './dto/login.dto.js';
+import { User } from '../users/users.types.js';
+import { JwtService } from '@nestjs/jwt';
+import { JwtPayload } from './auth.types.js';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly users: UsersService) {}
+  constructor(
+    private readonly users: UsersService,
+    private readonly jwt: JwtService,
+    private readonly config: ConfigService,
+  ) {}
 
   async register(
     dto: RegisterDto,
@@ -30,5 +43,56 @@ export class AuthService {
       email: user.email,
       roles: user.roles,
     };
+  }
+
+  async login(
+    dto: LoginDto,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    const user = await this.users.findByEmail(dto.email);
+
+    const passwordMatches = user
+      ? await bcrypt.compare(dto.password, user.passwordHash)
+      : false;
+
+    if (!user || !passwordMatches) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+
+    return this.issueTokens(user);
+  }
+
+  private async issueTokens(
+    user: User,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    const accessPayload: JwtPayload = {
+      sub: user.userId,
+      email: user.email,
+      roles: user.roles,
+    };
+
+    const [accessToken, refreshToken] = await Promise.all([
+      this.jwt.signAsync(accessPayload, {
+        secret: this.config.getOrThrow('JWT_ACCESS_SECRET'),
+        expiresIn: '15m',
+        issuer: 'addis-eats',
+        algorithm: 'HS256',
+      }),
+      this.jwt.signAsync(
+        { sub: user.userId },
+        {
+          secret: this.config.getOrThrow('JWT_REFRESH_SECRET'),
+          expiresIn: '7d',
+          issuer: 'addis-eats',
+          algorithm: 'HS256',
+        },
+      ),
+    ]);
+
+    await this.users.setRefreshHash(
+      user.userId,
+      await bcrypt.hash(refreshToken, 10),
+    );
+
+    return { accessToken, refreshToken };
   }
 }
