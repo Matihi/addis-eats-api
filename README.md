@@ -45,5 +45,5 @@ Base URL: http://localhost:3000/api/v1
   Stopped by: using dto and verifying the token
 
 - POST /auth/logout\
-  Threat: unauthenticated user accessing endpoint
+  Threat: unauthenticated user accessing endpoint\
   Stopped by: authentication guard
