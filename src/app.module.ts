@@ -7,6 +7,7 @@ import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
+import { RestaurantsModule } from './restaurants/restaurants.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
     ]),
     UsersModule,
     AuthModule,
+    RestaurantsModule,
   ],
   controllers: [],
   providers: [
