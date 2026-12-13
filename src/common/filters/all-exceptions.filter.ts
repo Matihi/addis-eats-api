@@ -7,6 +7,8 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { UnauthorizedActionError } from '../errors/unauthorized-action.error.js';
+import { RestaurantNotFoundError } from '../../restaurants/restaurants.error.js';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -42,6 +44,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
             ? (body as { message: unknown }).message
             : e.message,
       };
+    }
+
+    if (e instanceof UnauthorizedActionError) {
+      return { status: 403, message: e.message };
+    }
+    if (e instanceof RestaurantNotFoundError) {
+      return { status: 404, message: e.message };
     }
 
     return {
