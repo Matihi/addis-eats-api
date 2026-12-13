@@ -7,3 +7,9 @@ export interface Restaurant {
   area: Area;
   isOpen: boolean;
 }
+
+export interface RestaurantsRepository {
+  findAll(): Promise<Restaurant[]>;
+  findById(restaurantId: number): Promise<Restaurant | undefined>;
+  save(restaurantData: Omit<Restaurant, 'restaurantId'>): Promise<Restaurant>;
+}
