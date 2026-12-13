@@ -3,9 +3,10 @@ import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { RequestIdMiddleware } from './common/middleware/request-id.middleware.js';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
+    { provide: APP_INTERCEPTOR, useClass: TimingInterceptor },
   ],
 })
 export class AppModule implements NestModule {
