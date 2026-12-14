@@ -13,6 +13,7 @@ import { Public } from '../common/decorators/public.decorator.js';
 import { CreateRestaurantDto } from './dto/create-restaurant.dto.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import type { AuthUser } from '../common/types/authenticated-user.types.js';
+import { Roles } from '../common/decorators/roles.decorator.js';
 
 @SkipThrottle({ strict: true })
 @Controller('restaurants')
@@ -32,6 +33,7 @@ export class RestaurantsController {
   }
 
   @Post()
+  @Roles('staff', 'restaurant')
   async create(
     @Body() dto: CreateRestaurantDto,
     @CurrentUser() user: AuthUser,
