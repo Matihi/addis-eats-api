@@ -9,6 +9,7 @@ import {
 import { Request, Response } from 'express';
 import { UnauthorizedActionError } from '../errors/unauthorized-action.error.js';
 import { RestaurantNotFoundError } from '../../restaurants/restaurants.error.js';
+import { DishNotFoundError } from '../../dishes/dishes.error.js';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -49,7 +50,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
     if (e instanceof UnauthorizedActionError) {
       return { status: 403, message: e.message };
     }
-    if (e instanceof RestaurantNotFoundError) {
+    if (
+      e instanceof RestaurantNotFoundError ||
+      e instanceof DishNotFoundError
+    ) {
       return { status: 404, message: e.message };
     }
 
