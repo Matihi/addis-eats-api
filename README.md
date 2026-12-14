@@ -25,6 +25,12 @@ Base URL: http://localhost:3000/api/v1
 - GET /auth/me
 - POST /auth/refresh
 - POST /auth/logout
+- GET /restaurants
+- GET /restaurants/:id
+- POST /restaurants
+- GET /dishes
+- GET /dishes/:id
+- POST /dishes
 
 ## Security
 
@@ -47,3 +53,27 @@ Base URL: http://localhost:3000/api/v1
 - POST /auth/logout\
   Threat: unauthenticated user accessing endpoint\
   Stopped by: authentication guard
+
+- GET /restaurants\
+  Threat: dos\
+  Stopped by: rate limiter
+
+- GET /restaurants/:id
+  Threat: dos\
+  Stopped by: rate limiter
+
+- POST /restaurants\
+  Threats: unaunthenticated access, unauthorized actions\
+  Stopped by: authentication guard, role check
+
+- GET /dishes\
+  Threat: dos\
+  Stopped by: rate limiter
+
+- GET /dishes/:id\
+  Threat: dos\
+  Stopped by: rate limiter
+
+- POST /dishes\
+  Threats: unaunthenticated access, unauthorized actions\
+  Stopped by: authentication guard, role check
