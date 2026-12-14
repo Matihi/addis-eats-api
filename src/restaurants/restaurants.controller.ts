@@ -33,7 +33,7 @@ export class RestaurantsController {
   }
 
   @Post()
-  @Roles('staff', 'restaurant')
+  @Roles('staff')
   async create(
     @Body() dto: CreateRestaurantDto,
     @CurrentUser() user: AuthUser,
