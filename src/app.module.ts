@@ -9,6 +9,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
 import { RestaurantsModule } from './restaurants/restaurants.module.js';
 import { DishesModule } from './dishes/dishes.module.js';
+import { RolesGuard } from './common/guards/roles.guards.js';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { DishesModule } from './dishes/dishes.module.js';
       useClass: JwtAuthGuard,
     },
     { provide: APP_INTERCEPTOR, useClass: TimingInterceptor },
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
 export class AppModule implements NestModule {
