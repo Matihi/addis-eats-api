@@ -8,6 +8,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
 import { RestaurantsModule } from './restaurants/restaurants.module.js';
+import { DishesModule } from './dishes/dishes.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { RestaurantsModule } from './restaurants/restaurants.module.js';
     UsersModule,
     AuthModule,
     RestaurantsModule,
+    DishesModule,
   ],
   controllers: [],
   providers: [
