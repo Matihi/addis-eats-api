@@ -1,0 +1,1 @@
+export const DISHES_REPOSITORY = Symbol('DISHES_REPOSITORY');
