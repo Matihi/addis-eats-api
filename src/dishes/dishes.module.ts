@@ -13,5 +13,6 @@ import { RestaurantsModule } from '../restaurants/restaurants.module.js';
     DishesService,
     { provide: DISHES_REPOSITORY, useClass: InMemoryDishesRepository },
   ],
+  exports: [DishesService],
 })
 export class DishesModule {}
