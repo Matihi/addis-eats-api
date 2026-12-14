@@ -13,6 +13,7 @@ import { Dish } from './dishes.types.js';
 import { CreateDishDto } from './dto/create-dish.dto.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import type { AuthUser } from '../common/types/authenticated-user.types.js';
+import { Roles } from '../common/decorators/roles.decorator.js';
 
 @SkipThrottle({ strict: true })
 @Controller('dishes')
@@ -32,6 +33,7 @@ export class DishesController {
   }
 
   @Post()
+  @Roles('staff', 'restaurant')
   async create(@Body() dto: CreateDishDto, @CurrentUser() user: AuthUser) {
     return this.dishes.create(dto, user);
   }
