@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
 import { OrdersService } from './orders.service.js';
 import type { AuthUser } from '../common/types/authenticated-user.types.js';
 import { Order } from './orders.types.js';
@@ -15,5 +15,14 @@ export class OrdersController {
   @Roles('staff', 'restaurant', 'courier', 'customer')
   async findAll(@CurrentUser() user: AuthUser): Promise<Order[]> {
     return this.orders.findAll(user);
+  }
+
+  @Get(':id')
+  @Roles('staff', 'restaurant', 'courier', 'customer')
+  async findById(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: AuthUser,
+  ): Promise<Order> {
+    return this.orders.findById(id, user);
   }
 }
