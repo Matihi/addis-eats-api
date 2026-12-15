@@ -6,6 +6,8 @@ import { UsersService } from '../users/users.service.js';
 import { UserNotFoundError } from '../users/users.error.js';
 import { OrderNotFoundError } from './orders.error.js';
 import { OrderPolicy } from '../common/policies/order.policy.js';
+import { CreateOrderDto } from './dto/create-order.dto.js';
+import { UnauthorizedActionError } from '../common/errors/unauthorized-action.error.js';
 
 @Injectable()
 export class OrdersService {
@@ -68,5 +70,17 @@ export class OrdersService {
       throw new OrderNotFoundError(orderId);
     }
     return order;
+  }
+
+  async create(dto: CreateOrderDto, authUser: AuthUser): Promise<Order> {
+    if (!authUser.roles.includes('customer')) {
+      throw new UnauthorizedActionError('Forbidden action');
+    }
+    const orderToBeCreated: Omit<Order, 'orderId'> = {
+      ...dto,
+      customerId: authUser.userId,
+      status: 'PENDING',
+    };
+    return this.orders.save(orderToBeCreated);
   }
 }
