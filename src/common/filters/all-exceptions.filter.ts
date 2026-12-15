@@ -8,7 +8,10 @@ import {
 } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { UnauthorizedActionError } from '../errors/unauthorized-action.error.js';
-import { RestaurantNotFoundError } from '../../restaurants/restaurants.error.js';
+import {
+  RestaurantClosedError,
+  RestaurantNotFoundError,
+} from '../../restaurants/restaurants.error.js';
 import { DishNotFoundError } from '../../dishes/dishes.error.js';
 import { OrderNotFoundError } from '../../orders/orders.error.js';
 import { UserNotFoundError } from '../../users/users.error.js';
@@ -59,6 +62,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
       e instanceof UserNotFoundError
     ) {
       return { status: 404, message: e.message };
+    }
+
+    if (e instanceof RestaurantClosedError) {
+      return { status: 409, message: e.message };
     }
 
     return {
