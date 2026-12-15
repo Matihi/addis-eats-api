@@ -9,7 +9,10 @@ import { OrderPolicy } from '../common/policies/order.policy.js';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 import { UnauthorizedActionError } from '../common/errors/unauthorized-action.error.js';
 import { RestaurantsService } from '../restaurants/restaurants.service.js';
-import { RestaurantNotFoundError } from '../restaurants/restaurants.error.js';
+import {
+  RestaurantClosedError,
+  RestaurantNotFoundError,
+} from '../restaurants/restaurants.error.js';
 
 @Injectable()
 export class OrdersService {
@@ -82,6 +85,9 @@ export class OrdersService {
     const restaurant = await this.restaurants.findById(dto.restaurantId);
     if (!restaurant) {
       throw new RestaurantNotFoundError(dto.restaurantId);
+    }
+    if (!restaurant.isOpen) {
+      throw new RestaurantClosedError(dto.restaurantId);
     }
     const orderToBeCreated: Omit<Order, 'orderId'> = {
       ...dto,
