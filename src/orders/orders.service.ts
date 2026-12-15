@@ -4,12 +4,15 @@ import type { Order, OrdersRepository } from './orders.types.js';
 import { AuthUser } from '../common/types/authenticated-user.types.js';
 import { UsersService } from '../users/users.service.js';
 import { UserNotFoundError } from '../users/users.error.js';
+import { OrderNotFoundError } from './orders.error.js';
+import { OrderPolicy } from '../common/policies/order.policy.js';
 
 @Injectable()
 export class OrdersService {
   constructor(
     @Inject(ORDERS_REPOSITORY) private readonly orders: OrdersRepository,
     private readonly users: UsersService,
+    private readonly policy: OrderPolicy,
   ) {}
 
   async findAll(user: AuthUser): Promise<Order[]> {
@@ -49,5 +52,21 @@ export class OrdersService {
       }
     }
     return [...filteredOrder];
+  }
+
+  async findById(orderId: number, authUser: AuthUser): Promise<Order> {
+    const order = await this.orders.findById(orderId);
+    if (!order) {
+      throw new OrderNotFoundError(orderId);
+    }
+    const user = await this.users.findById(authUser.userId);
+    if (!user) {
+      throw new UserNotFoundError(authUser.userId);
+    }
+
+    if (!this.policy.can(user, 'read', order)) {
+      throw new OrderNotFoundError(orderId);
+    }
+    return order;
   }
 }
