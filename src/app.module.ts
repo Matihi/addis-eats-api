@@ -10,6 +10,7 @@ import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
 import { RestaurantsModule } from './restaurants/restaurants.module.js';
 import { DishesModule } from './dishes/dishes.module.js';
 import { RolesGuard } from './common/guards/roles.guards.js';
+import { OrdersModule } from './orders/orders.module.js';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { RolesGuard } from './common/guards/roles.guards.js';
     AuthModule,
     RestaurantsModule,
     DishesModule,
+    OrdersModule,
   ],
   controllers: [],
   providers: [
