@@ -8,6 +8,8 @@ import { OrderNotFoundError } from './orders.error.js';
 import { OrderPolicy } from '../common/policies/order.policy.js';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 import { UnauthorizedActionError } from '../common/errors/unauthorized-action.error.js';
+import { RestaurantsService } from '../restaurants/restaurants.service.js';
+import { RestaurantNotFoundError } from '../restaurants/restaurants.error.js';
 
 @Injectable()
 export class OrdersService {
@@ -15,6 +17,7 @@ export class OrdersService {
     @Inject(ORDERS_REPOSITORY) private readonly orders: OrdersRepository,
     private readonly users: UsersService,
     private readonly policy: OrderPolicy,
+    private readonly restaurants: RestaurantsService,
   ) {}
 
   async findAll(user: AuthUser): Promise<Order[]> {
@@ -75,6 +78,10 @@ export class OrdersService {
   async create(dto: CreateOrderDto, authUser: AuthUser): Promise<Order> {
     if (!authUser.roles.includes('customer')) {
       throw new UnauthorizedActionError('Forbidden action');
+    }
+    const restaurant = await this.restaurants.findById(dto.restaurantId);
+    if (!restaurant) {
+      throw new RestaurantNotFoundError(dto.restaurantId);
     }
     const orderToBeCreated: Omit<Order, 'orderId'> = {
       ...dto,
