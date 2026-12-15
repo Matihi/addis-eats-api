@@ -1,10 +1,18 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
 import { OrdersService } from './orders.service.js';
 import type { AuthUser } from '../common/types/authenticated-user.types.js';
 import { Order } from './orders.types.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import { SkipThrottle } from '@nestjs/throttler';
+import { CreateOrderDto } from './dto/create-order.dto.js';
 
 @SkipThrottle({ strict: true })
 @Controller('orders')
@@ -24,5 +32,14 @@ export class OrdersController {
     @CurrentUser() user: AuthUser,
   ): Promise<Order> {
     return this.orders.findById(id, user);
+  }
+
+  @Post()
+  @Roles('customer')
+  async create(
+    @Body() dto: CreateOrderDto,
+    @CurrentUser() user: AuthUser,
+  ): Promise<Order> {
+    return this.orders.create(dto, user);
   }
 }
