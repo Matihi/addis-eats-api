@@ -10,6 +10,8 @@ import { Request, Response } from 'express';
 import { UnauthorizedActionError } from '../errors/unauthorized-action.error.js';
 import { RestaurantNotFoundError } from '../../restaurants/restaurants.error.js';
 import { DishNotFoundError } from '../../dishes/dishes.error.js';
+import { OrderNotFoundError } from '../../orders/orders.error.js';
+import { UserNotFoundError } from '../../users/users.error.js';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -52,7 +54,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
     if (
       e instanceof RestaurantNotFoundError ||
-      e instanceof DishNotFoundError
+      e instanceof DishNotFoundError ||
+      e instanceof OrderNotFoundError ||
+      e instanceof UserNotFoundError
     ) {
       return { status: 404, message: e.message };
     }
