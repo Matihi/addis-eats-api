@@ -5,6 +5,7 @@ import { ORDERS_REPOSITORY } from './orders.token.js';
 import { InMemoryOrdersRepository } from './orders.repository.js';
 import { RestaurantsModule } from '../restaurants/restaurants.module.js';
 import { UsersModule } from '../users/users.module.js';
+import { OrderPolicy } from '../common/policies/order.policy.js';
 
 @Module({
   imports: [RestaurantsModule, UsersModule],
@@ -12,6 +13,7 @@ import { UsersModule } from '../users/users.module.js';
   providers: [
     OrdersService,
     { provide: ORDERS_REPOSITORY, useClass: InMemoryOrdersRepository },
+    OrderPolicy,
   ],
 })
 export class OrdersModule {}
