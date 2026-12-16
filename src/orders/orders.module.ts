@@ -15,6 +15,6 @@ import { OrderPolicy } from '../common/policies/order.policy.js';
     { provide: ORDERS_REPOSITORY, useClass: InMemoryOrdersRepository },
     OrderPolicy,
   ],
-  exports: [OrdersService],
+  exports: [OrdersService, OrderPolicy],
 })
 export class OrdersModule {}
