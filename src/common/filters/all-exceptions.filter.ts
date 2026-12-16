@@ -13,7 +13,10 @@ import {
   RestaurantNotFoundError,
 } from '../../restaurants/restaurants.error.js';
 import { DishNotFoundError } from '../../dishes/dishes.error.js';
-import { OrderNotFoundError } from '../../orders/orders.error.js';
+import {
+  CourierIdNotSuppliedError,
+  OrderNotFoundError,
+} from '../../orders/orders.error.js';
 import { UserNotFoundError } from '../../users/users.error.js';
 
 @Catch()
@@ -66,6 +69,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     if (e instanceof RestaurantClosedError) {
       return { status: 409, message: e.message };
+    }
+
+    if (e instanceof CourierIdNotSuppliedError) {
+      return { status: 400, message: e.message };
     }
 
     return {
