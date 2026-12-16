@@ -24,4 +24,12 @@ export class InMemoryOrdersRepository implements OrdersRepository {
     this.orders.set(orderId, order);
     return order;
   }
+
+  async update(order: Order): Promise<boolean> {
+    if (!this.orders.has(order.orderId)) {
+      return false;
+    }
+    this.orders.set(order.orderId, order);
+    return true;
+  }
 }
