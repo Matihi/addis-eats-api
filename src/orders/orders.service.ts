@@ -96,4 +96,21 @@ export class OrdersService {
     };
     return this.orders.save(orderToBeCreated);
   }
+
+  async cancel(orderId: number, authUser: AuthUser): Promise<void> {
+    const order = await this.findById(orderId, authUser);
+    const user = await this.users.findById(authUser.userId);
+    if (!user) {
+      throw new UserNotFoundError(authUser.userId);
+    }
+    if (!this.policy.can(user, 'cancel', order)) {
+      throw new OrderNotFoundError(orderId);
+    }
+
+    order.status = 'CANCELLED';
+    const updated = await this.orders.update(order);
+    if (!updated) {
+      throw new OrderNotFoundError(orderId);
+    }
+  }
 }
