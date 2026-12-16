@@ -1,4 +1,9 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  CanActivate,
+  ExecutionContext,
+  Injectable,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { OrdersService } from '../../orders/orders.service.js';
 import { UsersService } from '../../users/users.service.js';
@@ -29,15 +34,19 @@ export class OrderPolicyGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest();
     const authUser: AuthUser = request.user;
+    const orderId = Number(request.params.id);
+    if (!Number.isInteger(orderId)) {
+      throw new BadRequestException('order ID must be an integer number');
+    }
 
-    const order = await this.orders.findById(request.params.id, authUser);
+    const order = await this.orders.findById(orderId, authUser);
     const user = await this.users.findById(authUser.userId);
     if (!user) {
       throw new UserNotFoundError(authUser.userId);
     }
 
     if (!this.policy.can(user, action, order)) {
-      throw new OrderNotFoundError(request.params.id);
+      throw new OrderNotFoundError(orderId);
     }
     return true;
   }
