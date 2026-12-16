@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseIntPipe,
   Post,
@@ -43,5 +46,16 @@ export class OrdersController {
     @CurrentUser() user: AuthUser,
   ): Promise<Order> {
     return this.orders.create(dto, user);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Roles('staff', 'customer', 'restaurant')
+  @CheckOrderPolicy('cancel')
+  async delete(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: AuthUser,
+  ): Promise<void> {
+    return this.orders.cancel(id, user);
   }
 }
