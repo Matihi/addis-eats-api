@@ -1,17 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { User } from '../../users/users.types.js';
-import { Order, OrderStatus } from '../../orders/orders.types.js';
+import { Order } from '../../orders/orders.types.js';
 
 export type OrderAction = 'read' | 'cancel' | 'updateStatus';
 
 @Injectable()
 export class OrderPolicy {
-  can(
-    user: User,
-    action: OrderAction,
-    order: Order,
-    nextStatus?: OrderStatus,
-  ): boolean {
+  can(user: User, action: OrderAction, order: Order): boolean {
     if (user.roles.includes('staff')) {
       return true;
     }
@@ -39,12 +34,10 @@ export class OrderPolicy {
           (user.roles.includes('restaurant') &&
             user.restaurantId !== undefined &&
             order.restaurantId === user.restaurantId &&
-            ((order.status === 'PENDING' && nextStatus === 'PREPARING') ||
-              (order.status === 'PREPARING' && nextStatus === 'READY'))) ||
+            ['PENDING', 'PREPARING'].includes(order.status)) ||
           (user.roles.includes('courier') &&
             order.courierId === user.userId &&
-            ((order.status === 'READY' && nextStatus === 'ON_THE_WAY') ||
-              (order.status === 'ON_THE_WAY' && nextStatus === 'DELIVERED')))
+            ['READY', 'ON_THE_WAY'].includes(order.status))
         );
 
       default: {
