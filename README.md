@@ -31,6 +31,10 @@ Base URL: http://localhost:3000/api/v1
 - GET /dishes
 - GET /dishes/:id
 - POST /dishes
+- GET /orders
+- GET /orders/:id
+- POST /orders
+- DELETE /orders/:id
 
 ## Security
 
@@ -77,3 +81,19 @@ Base URL: http://localhost:3000/api/v1
 - POST /dishes\
   Threats: unaunthenticated access, unauthorized actions\
   Stopped by: authentication guard, role check
+
+- GET /orders\
+  Threats: unaunthenticated access, unauthorized actions\
+  Stopped by: authentication guard, role check
+
+- GET /orders/:id\
+  Threats: unaunthenticated access, unauthorized actions, broken access control\
+  Stopped by: authentication guard, role check, policy enforcement
+
+- POST /orders\
+  Threats: unaunthenticated access, unauthorized actions, creating an order for a closed or non-existent restaurant\
+  Stopped by: authentication guard, role check, business rule enforcement
+
+- DELETE /orders/:id\
+  Threats: unaunthenticated access, unauthorized actions, broken access control, business rule violations\
+  Stopped by: authentication guard, role check, policy enforcement, business rule enforcement
