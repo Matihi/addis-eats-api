@@ -7,6 +7,7 @@ import {
   HttpStatus,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
 } from '@nestjs/common';
 import { OrdersService } from './orders.service.js';
@@ -17,6 +18,7 @@ import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import { SkipThrottle } from '@nestjs/throttler';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 import { CheckOrderPolicy } from '../common/decorators/check-order-policy.decorator.js';
+import { UpdateOrderStatusDto } from './dto/update-order-status.dto.js';
 
 @SkipThrottle({ strict: true })
 @Controller('orders')
@@ -57,5 +59,16 @@ export class OrdersController {
     @CurrentUser() user: AuthUser,
   ): Promise<void> {
     return this.orders.cancel(id, user);
+  }
+
+  @Patch(':id')
+  @Roles('staff', 'restaurant', 'courier')
+  @CheckOrderPolicy('updateStatus')
+  async updateStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateOrderStatusDto,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.orders.updateStatus(id, dto, user);
   }
 }
