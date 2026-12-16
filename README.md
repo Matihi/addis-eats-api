@@ -35,6 +35,7 @@ Base URL: http://localhost:3000/api/v1
 - GET /orders/:id
 - POST /orders
 - DELETE /orders/:id
+- PATCH /orders/:id
 
 ## Security
 
@@ -95,5 +96,9 @@ Base URL: http://localhost:3000/api/v1
   Stopped by: authentication guard, role check, business rule enforcement
 
 - DELETE /orders/:id\
+  Threats: unaunthenticated access, unauthorized actions, broken access control, business rule violations\
+  Stopped by: authentication guard, role check, policy enforcement, business rule enforcement
+
+- PATCH /orders/:id\
   Threats: unaunthenticated access, unauthorized actions, broken access control, business rule violations\
   Stopped by: authentication guard, role check, policy enforcement, business rule enforcement
