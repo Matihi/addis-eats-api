@@ -4,3 +4,10 @@ export class OrderNotFoundError extends Error {
     this.name = this.constructor.name;
   }
 }
+
+export class CourierIdNotSuppliedError extends Error {
+  constructor() {
+    super(`courierId was not supplied.`);
+    this.name = this.constructor.name;
+  }
+}
