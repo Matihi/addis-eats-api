@@ -6,6 +6,7 @@ import { InMemoryOrdersRepository } from './orders.repository.js';
 import { RestaurantsModule } from '../restaurants/restaurants.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { OrderPolicy } from '../common/policies/order.policy.js';
+import { OrderStatusTransitionPolicy } from '../common/policies/order-status-transition.policy.js';
 
 @Module({
   imports: [RestaurantsModule, UsersModule],
@@ -14,6 +15,7 @@ import { OrderPolicy } from '../common/policies/order.policy.js';
     OrdersService,
     { provide: ORDERS_REPOSITORY, useClass: InMemoryOrdersRepository },
     OrderPolicy,
+    OrderStatusTransitionPolicy,
   ],
   exports: [OrdersService, OrderPolicy],
 })
