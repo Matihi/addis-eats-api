@@ -25,11 +25,11 @@ export class InMemoryOrdersRepository implements OrdersRepository {
     return order;
   }
 
-  async update(order: Order): Promise<boolean> {
+  async update(order: Order): Promise<Order | undefined> {
     if (!this.orders.has(order.orderId)) {
-      return false;
+      return undefined;
     }
     this.orders.set(order.orderId, order);
-    return true;
+    return order;
   }
 }
