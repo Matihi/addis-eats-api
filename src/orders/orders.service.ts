@@ -4,7 +4,10 @@ import type { Order, OrdersRepository } from './orders.types.js';
 import { AuthUser } from '../common/types/authenticated-user.types.js';
 import { UsersService } from '../users/users.service.js';
 import { UserNotFoundError } from '../users/users.error.js';
-import { OrderNotFoundError } from './orders.error.js';
+import {
+  CourierIdNotSuppliedError,
+  OrderNotFoundError,
+} from './orders.error.js';
 import { OrderPolicy } from '../common/policies/order.policy.js';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 import { UnauthorizedActionError } from '../common/errors/unauthorized-action.error.js';
@@ -13,6 +16,8 @@ import {
   RestaurantClosedError,
   RestaurantNotFoundError,
 } from '../restaurants/restaurants.error.js';
+import { UpdateOrderStatusDto } from './dto/update-order-status.dto.js';
+import { OrderStatusTransitionPolicy } from '../common/policies/order-status-transition.policy.js';
 
 @Injectable()
 export class OrdersService {
@@ -21,6 +26,7 @@ export class OrdersService {
     private readonly users: UsersService,
     private readonly policy: OrderPolicy,
     private readonly restaurants: RestaurantsService,
+    private readonly statusTransitionPolicy: OrderStatusTransitionPolicy,
   ) {}
 
   async findAll(user: AuthUser): Promise<Order[]> {
@@ -112,5 +118,46 @@ export class OrdersService {
     if (!updated) {
       throw new OrderNotFoundError(orderId);
     }
+  }
+
+  async updateStatus(
+    orderId: number,
+    dto: UpdateOrderStatusDto,
+    authUser: AuthUser,
+  ): Promise<Order> {
+    const order = await this.findById(orderId, authUser);
+    const user = await this.users.findById(authUser.userId);
+    if (!user) {
+      throw new UserNotFoundError(authUser.userId);
+    }
+    if (!this.statusTransitionPolicy.canUpdateTo(user, order, dto.status)) {
+      throw new OrderNotFoundError(orderId);
+    }
+    if (
+      user.roles.includes('staff') &&
+      order.status === 'READY' &&
+      dto.status === 'READY'
+    ) {
+      if (!dto.courierId) {
+        throw new CourierIdNotSuppliedError();
+      }
+      const courier = await this.users.findById(dto.courierId);
+      if (!courier) {
+        throw new UserNotFoundError(dto.courierId);
+      }
+      if (courier.roles.includes('courier')) {
+        order.courierId = dto.courierId;
+      } else {
+        throw new UnauthorizedActionError(
+          'Attempting to assign an order to a user with insufficient roles',
+        );
+      }
+    }
+    order.status = dto.status;
+    const updated = await this.orders.update(order);
+    if (!updated) {
+      throw new OrderNotFoundError(orderId);
+    }
+    return updated;
   }
 }
