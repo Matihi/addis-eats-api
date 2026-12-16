@@ -13,6 +13,7 @@ import { Roles } from '../common/decorators/roles.decorator.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import { SkipThrottle } from '@nestjs/throttler';
 import { CreateOrderDto } from './dto/create-order.dto.js';
+import { CheckOrderPolicy } from '../common/decorators/check-order-policy.decorator.js';
 
 @SkipThrottle({ strict: true })
 @Controller('orders')
@@ -27,6 +28,7 @@ export class OrdersController {
 
   @Get(':id')
   @Roles('staff', 'restaurant', 'courier', 'customer')
+  @CheckOrderPolicy('read')
   async findById(
     @Param('id', ParseIntPipe) id: number,
     @CurrentUser() user: AuthUser,
