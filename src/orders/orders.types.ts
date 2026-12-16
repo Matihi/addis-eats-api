@@ -25,4 +25,5 @@ export interface OrdersRepository {
   findAll(): Promise<Order[]>;
   findById(orderId: number): Promise<Order | undefined>;
   save(orderData: Omit<Order, 'orderId'>): Promise<Order>;
+  update(order: Order): Promise<boolean>;
 }
