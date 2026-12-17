@@ -6,6 +6,7 @@ export interface Restaurant {
   name: string;
   area: Area;
   isOpen: boolean;
+  imageKey?: string;
 }
 
 export interface RestaurantsRepository {
