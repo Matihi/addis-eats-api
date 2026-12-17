@@ -12,6 +12,7 @@ import { DishesModule } from './dishes/dishes.module.js';
 import { RolesGuard } from './common/guards/roles.guards.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { OrderPolicyGuard } from './common/guards/order-policy.guard.js';
+import { ImagesModule } from './images/images.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { OrderPolicyGuard } from './common/guards/order-policy.guard.js';
     RestaurantsModule,
     DishesModule,
     OrdersModule,
+    ImagesModule,
   ],
   controllers: [],
   providers: [
