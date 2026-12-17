@@ -5,9 +5,10 @@ import { RESTAURANTS_REPOSITORY } from './restaurants.token.js';
 import { InMemoryRestaurantsRepository } from './restaurants.repository.js';
 import { DishesModule } from '../dishes/dishes.module.js';
 import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
+import { ImagesModule } from '../images/images.module.js';
 
 @Module({
-  imports: [forwardRef(() => DishesModule)],
+  imports: [forwardRef(() => DishesModule), ImagesModule],
   controllers: [RestaurantsController],
   providers: [
     RestaurantsService,
