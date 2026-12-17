@@ -13,4 +13,5 @@ export interface RestaurantsRepository {
   findAll(): Promise<Restaurant[]>;
   findById(restaurantId: number): Promise<Restaurant | undefined>;
   save(restaurantData: Omit<Restaurant, 'restaurantId'>): Promise<Restaurant>;
+  update(restaurant: Restaurant): Promise<Restaurant | undefined>;
 }

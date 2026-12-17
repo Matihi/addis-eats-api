@@ -31,4 +31,12 @@ export class InMemoryRestaurantsRepository implements RestaurantsRepository {
     this.restaurants.set(restaurantId, restaurant);
     return restaurant;
   }
+
+  async update(restaurant: Restaurant): Promise<Restaurant | undefined> {
+    if (!this.restaurants.has(restaurant.restaurantId)) {
+      return undefined;
+    }
+    this.restaurants.set(restaurant.restaurantId, restaurant);
+    return restaurant;
+  }
 }
