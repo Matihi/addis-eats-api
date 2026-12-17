@@ -4,6 +4,7 @@ import { RestaurantsService } from './restaurants.service.js';
 import { RESTAURANTS_REPOSITORY } from './restaurants.token.js';
 import { InMemoryRestaurantsRepository } from './restaurants.repository.js';
 import { DishesModule } from '../dishes/dishes.module.js';
+import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
 
 @Module({
   imports: [forwardRef(() => DishesModule)],
@@ -14,7 +15,8 @@ import { DishesModule } from '../dishes/dishes.module.js';
       provide: RESTAURANTS_REPOSITORY,
       useClass: InMemoryRestaurantsRepository,
     },
+    RestaurantPolicy,
   ],
-  exports: [RestaurantsService],
+  exports: [RestaurantsService, RestaurantPolicy],
 })
 export class RestaurantsModule {}
