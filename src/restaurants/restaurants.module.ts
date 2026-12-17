@@ -6,9 +6,10 @@ import { InMemoryRestaurantsRepository } from './restaurants.repository.js';
 import { DishesModule } from '../dishes/dishes.module.js';
 import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
 import { ImagesModule } from '../images/images.module.js';
+import { UsersModule } from '../users/users.module.js';
 
 @Module({
-  imports: [forwardRef(() => DishesModule), ImagesModule],
+  imports: [forwardRef(() => DishesModule), ImagesModule, UsersModule],
   controllers: [RestaurantsController],
   providers: [
     RestaurantsService,
