@@ -13,6 +13,7 @@ import { RolesGuard } from './common/guards/roles.guards.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { OrderPolicyGuard } from './common/guards/order-policy.guard.js';
 import { ImagesModule } from './images/images.module.js';
+import { RestaurantPolicyGuard } from './common/guards/restaurant-policy.guard.js';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { ImagesModule } from './images/images.module.js';
     { provide: APP_INTERCEPTOR, useClass: TimingInterceptor },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_GUARD, useClass: OrderPolicyGuard },
+    { provide: APP_GUARD, useClass: RestaurantPolicyGuard },
   ],
 })
 export class AppModule implements NestModule {
