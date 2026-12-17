@@ -18,6 +18,7 @@ import {
   OrderNotFoundError,
 } from '../../orders/orders.error.js';
 import { UserNotFoundError } from '../../users/users.error.js';
+import { FileTypeNotAllowedError } from '../errors/file-type-not-allowed.error.js';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -73,6 +74,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     if (e instanceof CourierIdNotSuppliedError) {
       return { status: 400, message: e.message };
+    }
+
+    if (e instanceof FileTypeNotAllowedError) {
+      return { status: 422, message: e.message };
     }
 
     return {
