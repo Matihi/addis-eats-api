@@ -3,6 +3,9 @@
 /node_modules
 /build
 
+# uploaded images folder
+/uploads
+
 # TypeScript build cache
 *.tsbuildinfo
 
