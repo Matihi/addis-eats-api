@@ -7,6 +7,8 @@ import { DishesModule } from '../dishes/dishes.module.js';
 import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
 import { ImagesModule } from '../images/images.module.js';
 import { UsersModule } from '../users/users.module.js';
+import { STORAGE_SERVICE } from '../common/storage/storage.token.js';
+import { LocalStorageService } from '../common/storage/local-storage.service.js';
 
 @Module({
   imports: [forwardRef(() => DishesModule), ImagesModule, UsersModule],
@@ -18,6 +20,7 @@ import { UsersModule } from '../users/users.module.js';
       useClass: InMemoryRestaurantsRepository,
     },
     RestaurantPolicy,
+    { provide: STORAGE_SERVICE, useClass: LocalStorageService },
   ],
   exports: [RestaurantsService, RestaurantPolicy],
 })
