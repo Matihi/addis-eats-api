@@ -118,4 +118,20 @@ export class OrdersGateway
       .to(`order:${payload.orderId}`)
       .emit(ORDER_EVENTS.status, payload);
   }
+
+  @SubscribeMessage('unwatchOrder')
+  @UsePipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+    }),
+  )
+  async unwatchOrder(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() body: WatchOrderDto,
+  ) {
+    await client.leave(`order:${body.orderId}`);
+    return { event: 'unwatched', data: { orderId: body.orderId } };
+  }
 }
