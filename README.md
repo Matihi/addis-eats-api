@@ -28,6 +28,7 @@ Base URL: http://localhost:3000/api/v1
 - GET /restaurants
 - GET /restaurants/:id
 - POST /restaurants
+- POST /restaurants/:id/image
 - GET /dishes
 - GET /dishes/:id
 - POST /dishes
@@ -63,13 +64,17 @@ Base URL: http://localhost:3000/api/v1
   Threat: dos\
   Stopped by: rate limiter
 
-- GET /restaurants/:id
+- GET /restaurants/:id\
   Threat: dos\
   Stopped by: rate limiter
 
 - POST /restaurants\
   Threats: unaunthenticated access, unauthorized actions\
   Stopped by: authentication guard, role check
+
+- POST /restaurants/:id/image\
+  Threats: unaunthenticated access, unauthorized actions, large files, malicious files\
+  Stopped by: authentication guard, role check, file size limit, mime check, processing files before storage
 
 - GET /dishes\
   Threat: dos\
