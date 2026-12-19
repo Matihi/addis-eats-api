@@ -18,6 +18,8 @@ import {
 } from '../restaurants/restaurants.error.js';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto.js';
 import { OrderStatusTransitionPolicy } from '../common/policies/order-status-transition.policy.js';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { ORDER_EVENTS, OrderStatusEvent } from '../shared/events.js';
 
 @Injectable()
 export class OrdersService {
@@ -27,6 +29,7 @@ export class OrdersService {
     private readonly policy: OrderPolicy,
     private readonly restaurants: RestaurantsService,
     private readonly statusTransitionPolicy: OrderStatusTransitionPolicy,
+    private readonly eventEmitter: EventEmitter2,
   ) {}
 
   async findAll(user: AuthUser): Promise<Order[]> {
@@ -118,6 +121,12 @@ export class OrdersService {
     if (!updated) {
       throw new OrderNotFoundError(orderId);
     }
+    const message: OrderStatusEvent = {
+      orderId: order.orderId,
+      status: order.status,
+      at: new Date().toISOString(),
+    };
+    this.eventEmitter.emit(ORDER_EVENTS.status, message);
   }
 
   async updateStatus(
@@ -158,6 +167,13 @@ export class OrdersService {
     if (!updated) {
       throw new OrderNotFoundError(orderId);
     }
+
+    const message: OrderStatusEvent = {
+      orderId: updated.orderId,
+      status: updated.status,
+      at: new Date().toISOString(),
+    };
+    this.eventEmitter.emit(ORDER_EVENTS.status, message);
     return updated;
   }
 }
