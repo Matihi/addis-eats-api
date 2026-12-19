@@ -38,6 +38,10 @@ Base URL: http://localhost:3000/api/v1
 - DELETE /orders/:id
 - PATCH /orders/:id
 
+#### Websocket
+
+- http://localhost:3001/orders
+
 ## Security
 
 - POST /auth/register\
@@ -107,3 +111,10 @@ Base URL: http://localhost:3000/api/v1
 - PATCH /orders/:id\
   Threats: unaunthenticated access, unauthorized actions, broken access control, business rule violations\
   Stopped by: authentication guard, role check, policy enforcement, business rule enforcement
+
+#### Websocket
+
+- http://localhost:3001/orders
+
+  Threats: unaunthenticated access, unauthorized actions, broken access control\
+  Stopped by: authentication, policy enforcement
