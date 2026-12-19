@@ -8,6 +8,7 @@ import { UsersModule } from '../users/users.module.js';
 import { OrderPolicy } from '../common/policies/order.policy.js';
 import { OrderStatusTransitionPolicy } from '../common/policies/order-status-transition.policy.js';
 import { AuthModule } from '../auth/auth.module.js';
+import { OrdersGateway } from './orders.gateway.js';
 
 @Module({
   imports: [RestaurantsModule, UsersModule, AuthModule],
@@ -17,6 +18,7 @@ import { AuthModule } from '../auth/auth.module.js';
     { provide: ORDERS_REPOSITORY, useClass: InMemoryOrdersRepository },
     OrderPolicy,
     OrderStatusTransitionPolicy,
+    OrdersGateway,
   ],
   exports: [OrdersService, OrderPolicy],
 })
