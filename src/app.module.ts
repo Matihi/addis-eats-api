@@ -14,6 +14,7 @@ import { OrdersModule } from './orders/orders.module.js';
 import { OrderPolicyGuard } from './common/guards/order-policy.guard.js';
 import { ImagesModule } from './images/images.module.js';
 import { RestaurantPolicyGuard } from './common/guards/restaurant-policy.guard.js';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { RestaurantPolicyGuard } from './common/guards/restaurant-policy.guard.j
       { name: 'default', ttl: 60_000, limit: 300 },
       { name: 'strict', ttl: 900_000, limit: 5 },
     ]),
+    EventEmitterModule.forRoot(),
     UsersModule,
     AuthModule,
     RestaurantsModule,
