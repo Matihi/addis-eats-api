@@ -7,9 +7,10 @@ import { RestaurantsModule } from '../restaurants/restaurants.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { OrderPolicy } from '../common/policies/order.policy.js';
 import { OrderStatusTransitionPolicy } from '../common/policies/order-status-transition.policy.js';
+import { AuthModule } from '../auth/auth.module.js';
 
 @Module({
-  imports: [RestaurantsModule, UsersModule],
+  imports: [RestaurantsModule, UsersModule, AuthModule],
   controllers: [OrdersController],
   providers: [
     OrdersService,
